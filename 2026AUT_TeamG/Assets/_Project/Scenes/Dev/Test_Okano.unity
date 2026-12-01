@@ -670,9 +670,10 @@ MonoBehaviour:
     m_Bits: 128
   leftStickAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   requiredYawRange: 15
+  requiredPitchRange: 15
   requiredStickInput: 0.5
   stickElapsedTime: 0
-  stickTimeToFall: 0.85
+  stickTimeToFall: 10
   isHit: 0
   isTracking: 0
   isFalling: 0
