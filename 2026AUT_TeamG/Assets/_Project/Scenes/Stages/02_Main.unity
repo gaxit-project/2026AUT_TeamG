@@ -1376,6 +1376,56 @@ Transform:
   - {fileID: 267109558}
   m_Father: {fileID: 1442663210}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &655197822
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 655197824}
+  - component: {fileID: 655197823}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &655197823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 655197822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52507128382960c408a93930f017640c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Core::AudioManager
+  audioMixer: {fileID: 24100000, guid: cd028a2c1bb359940a896acd48568cdd, type: 2}
+  maxBgmDb: 0
+  maxSeDb: 0
+  bgmClips: []
+  seClips:
+  - {fileID: 8300000, guid: 4a8f667b9a16ad0409a902a28346987a, type: 3}
+--- !u!4 &655197824
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 655197822}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &665715631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3031,6 +3081,7 @@ GameObject:
   - component: {fileID: 1442663213}
   - component: {fileID: 1442663212}
   - component: {fileID: 1442663211}
+  - component: {fileID: 1442663218}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -3192,7 +3243,7 @@ MonoBehaviour:
   requiredPitchRange: 15
   requiredStickInput: 0.5
   stickElapsedTime: 0
-  stickTimeToFall: 0.85
+  stickTimeToFall: 2
   isHit: 0
   isTracking: 0
   isFalling: 0
@@ -3216,6 +3267,21 @@ MonoBehaviour:
   - {fileID: 1442663214}
   - {fileID: 1442663216}
   - {fileID: 267109563}
+--- !u!114 &1442663218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1442663209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11556d0394a75954faa63928e7f1cf1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.PlayerEffects
+  hitSprite: {fileID: 21300000, guid: da394abf8715a994fb6f552971222ff0, type: 3}
+  spriteScale: {x: 0.2, y: 0.2, z: 0.2}
+  targetTag: Ball
 --- !u!1 &1561882353
 GameObject:
   m_ObjectHideFlags: 0
@@ -3390,6 +3456,7 @@ GameObject:
   - component: {fileID: 1666755307}
   - component: {fileID: 1666755306}
   - component: {fileID: 1666755305}
+  - component: {fileID: 1666755310}
   m_Layer: 7
   m_Name: Player
   m_TagString: Test
@@ -3518,6 +3585,21 @@ MonoBehaviour:
   rider: {fileID: 0}
   machine: {fileID: 665715633}
   controls: []
+--- !u!114 &1666755310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666755303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11556d0394a75954faa63928e7f1cf1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.PlayerEffects
+  hitSprite: {fileID: 21300000, guid: da394abf8715a994fb6f552971222ff0, type: 3}
+  spriteScale: {x: 0.2, y: 0.2, z: 0.2}
+  targetTag: Ball
 --- !u!1 &1745576355
 GameObject:
   m_ObjectHideFlags: 0
@@ -4100,3 +4182,4 @@ SceneRoots:
   - {fileID: 1826261437}
   - {fileID: 1561882354}
   - {fileID: 624835087}
+  - {fileID: 655197824}
