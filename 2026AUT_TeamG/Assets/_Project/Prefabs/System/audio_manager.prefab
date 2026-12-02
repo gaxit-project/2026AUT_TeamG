@@ -52,6 +52,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8dac9d773fe9a1749bf322cb0293d822, type: 3}
   seClips:
   - {fileID: 8300000, guid: 4a8f667b9a16ad0409a902a28346987a, type: 3}
+  - {fileID: 8300000, guid: 15329ff81d186fa4089f0fe273c52650, type: 3}
   bgmLoopPoints:
   - clip: {fileID: 8300000, guid: e711bb3c5440c7d44854937ae6652187, type: 3}
     loopStart: 12.46

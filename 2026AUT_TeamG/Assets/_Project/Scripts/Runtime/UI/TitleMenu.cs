@@ -31,6 +31,7 @@ namespace TeamG.UI
             if (isLoading) return;
             isLoading = true;
 
+            AudioManager.Instance?.PlaySE("se_decide");
             if (AudioManager.Instance != null) AudioManager.Instance.StopBGM();
             MatchSession.Begin(mode);
             SceneLoader.Load(SceneNames.Main);

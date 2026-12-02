@@ -45,8 +45,15 @@ namespace TeamG.Core
         private double nextStartDsp;           // 次に予約する「鳴り始める時刻」
         private bool useB;                     // 次に予約するのは B か
 
-        private const string BGM_VOL_KEY = "BGMVolumeSave";
-        private const string SE_VOL_KEY = "SEVolumeSave";
+        private void OnEnable()
+        {
+            SettingsService.Changed += ApplyVolumes;
+        }
+
+        private void OnDisable()
+        {
+            SettingsService.Changed -= ApplyVolumes;
+        }
 
         private void Awake()
         {
@@ -66,7 +73,7 @@ namespace TeamG.Core
         // ★ Startで呼ぶことで、AudioMixerの準備が完了した状態から音量を反映できます
         private void Start()
         {
-            LoadVolumeSettings();
+            if (Instance == this) ApplyVolumes(SettingsService.Current);
         }
 
         private void InitAudioSources()
@@ -97,30 +104,39 @@ namespace TeamG.Core
                 seSource.outputAudioMixerGroup = seGroups[0];
         }
 
-        private void LoadVolumeSettings()
+        // 音量は SettingsService（settings.json）がまとめて持つ。ここではミキサーに反映するだけ。
+        private void ApplyVolumes(GameSettings s)
         {
-            SetBGMVolume(GetSavedBGMVolume());
-            SetSEVolume(GetSavedSEVolume());
+            if (Instance != this) return;
+            AudioListener.volume = s.masterVolume;   // 全体の音量
+            audioMixer.SetFloat("BGMVol", ToDb(s.bgmVolume, maxBgmDb));
+            audioMixer.SetFloat("SEVol", ToDb(s.seVolume, maxSeDb));
+        }
+
+        private static float ToDb(float volume, float maxDb)
+        {
+            return volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxDb;
         }
 
         public void SetBGMVolume(float volume)
         {
-            float db = volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxBgmDb;
-            audioMixer.SetFloat("BGMVol", db);
-            PlayerPrefs.SetFloat(BGM_VOL_KEY, volume);
-            PlayerPrefs.Save();
+            SettingsService.Current.bgmVolume = volume;
+            SettingsService.Apply();
+            SettingsService.Save();
         }
 
         public void SetSEVolume(float volume)
         {
-            float db = volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxSeDb;
-            audioMixer.SetFloat("SEVol", db);
-            PlayerPrefs.SetFloat(SE_VOL_KEY, volume);
-            PlayerPrefs.Save();
+            SettingsService.Current.seVolume = volume;
+            SettingsService.Apply();
+            SettingsService.Save();
         }
 
-        public float GetSavedBGMVolume() => PlayerPrefs.GetFloat(BGM_VOL_KEY, 1.0f);
-        public float GetSavedSEVolume() => PlayerPrefs.GetFloat(SE_VOL_KEY, 1.0f);
+        public float GetSavedBGMVolume() => SettingsService.Current.bgmVolume;
+        public float GetSavedSEVolume() => SettingsService.Current.seVolume;
+
+        /// <summary>その名前の SE が登録されているか</summary>
+        public bool HasSE(string clipName) => seDictionary.ContainsKey(clipName);
 
         public void PlayBGM(string clipName)
         {

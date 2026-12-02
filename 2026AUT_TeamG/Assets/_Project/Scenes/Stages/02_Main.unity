@@ -1351,6 +1351,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 651147492}
+  - component: {fileID: 651147493}
   m_Layer: 6
   m_Name: PlayerCamera
   m_TagString: Untagged
@@ -1376,6 +1377,18 @@ Transform:
   - {fileID: 267109558}
   m_Father: {fileID: 1442663210}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &651147493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 651147491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6f9cfc4e9a5f7543822d75719c5e403, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.CameraShakeStabilizer
 --- !u!1001 &665715631
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1472,6 +1485,7 @@ GameObject:
   - component: {fileID: 779641556}
   - component: {fileID: 779641558}
   - component: {fileID: 779641557}
+  - component: {fileID: 779641559}
   m_Layer: 5
   m_Name: ui_reticle
   m_TagString: Untagged
@@ -1536,6 +1550,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779641555}
   m_CullTransparentMesh: 1
+--- !u!114 &779641559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779641555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b8878d6c9123c4aa13e563059449c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.UI::TeamG.UI.ReticleAppearance
 --- !u!1 &804393602
 GameObject:
   m_ObjectHideFlags: 0
@@ -3290,6 +3316,7 @@ GameObject:
   - component: {fileID: 1561882357}
   - component: {fileID: 1561882356}
   - component: {fileID: 1561882355}
+  - component: {fileID: 1561882359}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3401,6 +3428,18 @@ MonoBehaviour:
   centerText: {fileID: 1818269774}
   scoreText: {fileID: 1048540304}
   goTime: 0.8
+--- !u!114 &1561882359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561882353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc85b7014bdb73c449d1d8a344792109, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.UI::TeamG.UI.HudScaler
 --- !u!1 &1581383607
 GameObject:
   m_ObjectHideFlags: 0

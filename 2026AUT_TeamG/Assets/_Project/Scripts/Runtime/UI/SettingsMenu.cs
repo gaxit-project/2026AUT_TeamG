@@ -1,59 +1,50 @@
-﻿using TeamG.Core;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace TeamG.UI
 {
+    /// <summary>タイトルの SETTINGS ボタンから、タブ付きの設定画面（SettingsScreen）を開く。</summary>
     public sealed class SettingsMenu : MonoBehaviour
     {
-        [SerializeField] GameObject mainMenu;
-        [SerializeField] GameObject settingsPanel;
-        [SerializeField] Slider bgmSlider;
-        [SerializeField] Slider seSlider;
-        [SerializeField] Selectable firstSelected;
-        [SerializeField] Selectable returnSelected;
+        [SerializeField, Tooltip("START / SETTINGS / QUIT のまとまり。設定画面を開いている間は隠す")]
+        GameObject mainMenu;
+        [SerializeField, Tooltip("前に作った簡単な設定パネル（もう使わない。消しても大丈夫）")]
+        GameObject settingsPanel;
+        [SerializeField, Tooltip("設定画面を閉じたあとに選ぶボタン（SETTINGS ボタン）")]
+        Selectable returnSelected;
 
         void Start()
         {
-            settingsPanel.SetActive(false);
-            bgmSlider.onValueChanged.AddListener(OnBgmChanged);
-            seSlider.onValueChanged.AddListener(OnSeChanged);
+            if (settingsPanel != null) settingsPanel.SetActive(false);
         }
 
         /// <summary>SETTINGS ボタン</summary>
         public void Open()
         {
-            AudioManager audio = AudioManager.Instance;
-            if (audio != null)
+            if (SettingsScreen.IsOpen) return;
+            if (mainMenu != null) mainMenu.SetActive(false);
+            if (!SettingsScreen.Open(OnClosed))
             {
-                bgmSlider.SetValueWithoutNotify(audio.GetSavedBGMVolume());
-                seSlider.SetValueWithoutNotify(audio.GetSavedSEVolume());
+                // シーンに設定画面が無かったときは、元に戻す
+                if (mainMenu != null) mainMenu.SetActive(true);
             }
-
-            mainMenu.SetActive(false);
-            settingsPanel.SetActive(true);
-            EventSystem.current.SetSelectedGameObject(firstSelected.gameObject);
         }
 
-        /// <summary>BACK ボタン</summary>
+        /// <summary>前の設定パネルの BACK ボタン用（残しておく）</summary>
         public void Close()
         {
-            settingsPanel.SetActive(false);
-            mainMenu.SetActive(true);
-            EventSystem.current.SetSelectedGameObject(returnSelected.gameObject);
+            if (settingsPanel != null) settingsPanel.SetActive(false);
+            OnClosed();
         }
 
-        void OnBgmChanged(float value)
+        void OnClosed()
         {
-            if (AudioManager.Instance != null) AudioManager.Instance.SetBGMVolume(value);
-        }
-
-        void OnSeChanged(float value)
-        {
-            if (AudioManager.Instance == null) return;
-            AudioManager.Instance.SetSEVolume(value);
-            AudioManager.Instance.PlaySE("se_Hit");
+            if (mainMenu != null) mainMenu.SetActive(true);
+            if (returnSelected != null && EventSystem.current != null)
+            {
+                EventSystem.current.SetSelectedGameObject(returnSelected.gameObject);
+            }
         }
     }
 }
