@@ -226,6 +226,16 @@ namespace TeamG.Core
             }
         }
 
+        public bool IsPlayingBGM(string clipName)
+        {
+            if (currentLoop != null)
+            {
+                return currentLoop.clip.name == clipName;
+            }
+
+            return bgmSource.isPlaying && bgmSource.clip != null && bgmSource.clip.name == clipName;
+        }
+
         public void StopBGM()
         {
             currentLoop = null;

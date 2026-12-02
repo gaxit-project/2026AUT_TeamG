@@ -49,9 +49,13 @@ MonoBehaviour:
   maxSeDb: 0
   bgmClips:
   - {fileID: 8300000, guid: e711bb3c5440c7d44854937ae6652187, type: 3}
+  - {fileID: 8300000, guid: 8dac9d773fe9a1749bf322cb0293d822, type: 3}
   seClips:
   - {fileID: 8300000, guid: 4a8f667b9a16ad0409a902a28346987a, type: 3}
   bgmLoopPoints:
   - clip: {fileID: 8300000, guid: e711bb3c5440c7d44854937ae6652187, type: 3}
     loopStart: 12.46
     loopEnd: 66.857
+  - clip: {fileID: 8300000, guid: 8dac9d773fe9a1749bf322cb0293d822, type: 3}
+    loopStart: 6.95
+    loopEnd: 69.6
