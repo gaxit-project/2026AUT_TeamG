@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using TeamG.Core;
 
 namespace TeamG.Gameplay
 {
@@ -21,7 +22,10 @@ namespace TeamG.Gameplay
             if (collision.gameObject.CompareTag(targetTag))
             {
                 // ヒット時のSEを再生する
-                AudioManager.Instance.PlaySE("se_Hit");
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySE("se_Hit");
+                }
                 // ヒット時の画像を出現させる
                 SpawnSprite(collision.contacts[0].point);
             }

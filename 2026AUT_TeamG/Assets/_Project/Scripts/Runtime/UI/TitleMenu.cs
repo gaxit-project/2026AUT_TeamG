@@ -9,6 +9,14 @@ namespace TeamG.UI
     {
         bool isLoading;   // 2回押されても、1回しか移らないように
 
+        void Start()
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.PlayBGM("bgm_title");
+            }
+        }
+
         public void OnStart()
         {
             StartMatch(MatchMode.VsTarget);
@@ -23,6 +31,7 @@ namespace TeamG.UI
             if (isLoading) return;
             isLoading = true;
 
+            if (AudioManager.Instance != null) AudioManager.Instance.StopBGM();
             MatchSession.Begin(mode);
             SceneLoader.Load(SceneNames.Main);
         }

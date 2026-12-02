@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2699521097393615289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3617279765834166784}
+  - component: {fileID: 3974199529986523726}
+  m_Layer: 0
+  m_Name: audio_manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3617279765834166784
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2699521097393615289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3974199529986523726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2699521097393615289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52507128382960c408a93930f017640c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Core::AudioManager
+  audioMixer: {fileID: 24100000, guid: cd028a2c1bb359940a896acd48568cdd, type: 2}
+  maxBgmDb: 0
+  maxSeDb: 0
+  bgmClips:
+  - {fileID: 8300000, guid: e711bb3c5440c7d44854937ae6652187, type: 3}
+  seClips:
+  - {fileID: 8300000, guid: 4a8f667b9a16ad0409a902a28346987a, type: 3}
+  bgmLoopPoints:
+  - clip: {fileID: 8300000, guid: e711bb3c5440c7d44854937ae6652187, type: 3}
+    loopStart: 12.46
+    loopEnd: 66.857

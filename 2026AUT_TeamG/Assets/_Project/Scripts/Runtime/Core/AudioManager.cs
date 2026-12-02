@@ -1,107 +1,145 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class AudioManager : MonoBehaviour
+namespace TeamG.Core
 {
-    public static AudioManager Instance { get; private set; }
-
-    [Header("Audio Mixer")]
-    [SerializeField] private AudioMixer audioMixer;
-
-    [Header("音量上限設定 (dB)")]
-    [Tooltip("スライダーが最大(1.0)のときのdB。画像の例なら -20 を設定")]
-    [SerializeField] private float maxBgmDb = -20f;
-    [SerializeField] private float maxSeDb = 0f;
-
-    [Header("Audio Clips")]
-    [SerializeField] private List<AudioClip> bgmClips;
-    [SerializeField] private List<AudioClip> seClips;
-
-    private AudioSource bgmSource;
-    private AudioSource seSource;
-
-    private Dictionary<string, AudioClip> bgmDictionary = new Dictionary<string, AudioClip>();
-    private Dictionary<string, AudioClip> seDictionary = new Dictionary<string, AudioClip>();
-
-    private const string BGM_VOL_KEY = "BGMVolumeSave";
-    private const string SE_VOL_KEY = "SEVolumeSave";
-
-    private void Awake()
+    // シングルトンで管理されるオーディオマネージャー
+    // BGMとSEの再生、音量調整、保存を行う
+    public class AudioManager : MonoBehaviour
     {
-        if (Instance == null)
+        public static AudioManager Instance { get; private set; }
+
+        [Header("Audio Mixer")]
+        [SerializeField] private AudioMixer audioMixer;
+
+        [Header("音量上限設定 (dB)")]
+        [Tooltip("スライダーが最大(1.0)のときのdB。画像の例なら -20 を設定")]
+        [SerializeField] private float maxBgmDb = -20f;
+        [SerializeField] private float maxSeDb = 0f;
+
+        [Header("Audio Clips")]
+        [SerializeField] private List<AudioClip> bgmClips;
+        [SerializeField] private List<AudioClip> seClips;
+
+        private AudioSource bgmSource;
+        private AudioSource seSource;
+
+        private Dictionary<string, AudioClip> bgmDictionary = new Dictionary<string, AudioClip>();
+        private Dictionary<string, AudioClip> seDictionary = new Dictionary<string, AudioClip>();
+
+        [System.Serializable]
+        public class BgmLoopPoint
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-            InitAudioSources();
-            // Awake時点でのLoadVolumeSettings呼び出しを削除
+            public AudioClip clip;
+            [Tooltip("ループで戻る位置（秒）")] public float loopStart;
+            [Tooltip("ループの終わり（秒）")] public float loopEnd;
         }
-        else
+
+        [Header("イントロ付きループ（ループ位置を決めたい曲だけ）")]
+        [SerializeField] private List<BgmLoopPoint> bgmLoopPoints = new List<BgmLoopPoint>();
+
+        private AudioSource bgmSourceB;        // ループをつなぐための2つ目
+        private BgmLoopPoint currentLoop;      // 今ループしている曲（なければ null）
+        private double lastScheduledDsp;       // 最後に予約した「鳴り始める時刻」
+        private double nextStartDsp;           // 次に予約する「鳴り始める時刻」
+        private bool useB;                     // 次に予約するのは B か
+
+        private const string BGM_VOL_KEY = "BGMVolumeSave";
+        private const string SE_VOL_KEY = "SEVolumeSave";
+
+        private void Awake()
         {
-            Destroy(gameObject);
+            if (Instance == null)
+            {
+                Instance = this;
+                DontDestroyOnLoad(gameObject);
+                InitAudioSources();
+                // Awake時点でのLoadVolumeSettings呼び出しを削除
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
         }
-    }
 
-    // ★ Startで呼ぶことで、AudioMixerの準備が完了した状態から音量を反映できます
-    private void Start()
-    {
-        LoadVolumeSettings();
-    }
-
-    private void InitAudioSources()
-    {
-        foreach (var clip in bgmClips)
-            if (clip != null) bgmDictionary[clip.name] = clip;
-
-        foreach (var clip in seClips)
-            if (clip != null) seDictionary[clip.name] = clip;
-
-        AudioMixerGroup[] bgmGroups = audioMixer.FindMatchingGroups("BGM");
-        AudioMixerGroup[] seGroups = audioMixer.FindMatchingGroups("SE");
-
-        bgmSource = gameObject.AddComponent<AudioSource>();
-        bgmSource.loop = true;
-        bgmSource.playOnAwake = false;
-
-        if (bgmGroups.Length > 0)
-            bgmSource.outputAudioMixerGroup = bgmGroups[0];
-
-        seSource = gameObject.AddComponent<AudioSource>();
-        seSource.playOnAwake = false;
-
-        if (seGroups.Length > 0)
-            seSource.outputAudioMixerGroup = seGroups[0];
-    }
-
-    private void LoadVolumeSettings()
-    {
-        SetBGMVolume(GetSavedBGMVolume());
-        SetSEVolume(GetSavedSEVolume());
-    }
-
-    public void SetBGMVolume(float volume)
-    {
-        float db = volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxBgmDb;
-        audioMixer.SetFloat("BGMVol", db);
-        PlayerPrefs.SetFloat(BGM_VOL_KEY, volume);
-        PlayerPrefs.Save();
-    }
-
-    public void SetSEVolume(float volume)
-    {
-        float db = volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxSeDb;
-        audioMixer.SetFloat("SEVol", db);
-        PlayerPrefs.SetFloat(SE_VOL_KEY, volume);
-        PlayerPrefs.Save();
-    }
-
-    public float GetSavedBGMVolume() => PlayerPrefs.GetFloat(BGM_VOL_KEY, 1.0f);
-    public float GetSavedSEVolume() => PlayerPrefs.GetFloat(SE_VOL_KEY, 1.0f);
-
-    public void PlayBGM(string clipName)
-    {
-        if (bgmDictionary.TryGetValue(clipName, out AudioClip clip))
+        // ★ Startで呼ぶことで、AudioMixerの準備が完了した状態から音量を反映できます
+        private void Start()
         {
+            LoadVolumeSettings();
+        }
+
+        private void InitAudioSources()
+        {
+            foreach (var clip in bgmClips)
+                if (clip != null) bgmDictionary[clip.name] = clip;
+
+            foreach (var clip in seClips)
+                if (clip != null) seDictionary[clip.name] = clip;
+
+            AudioMixerGroup[] bgmGroups = audioMixer.FindMatchingGroups("BGM");
+            AudioMixerGroup[] seGroups = audioMixer.FindMatchingGroups("SE");
+
+            bgmSource = gameObject.AddComponent<AudioSource>();
+            bgmSourceB = gameObject.AddComponent<AudioSource>();
+            bgmSourceB.playOnAwake = false;
+            if (bgmGroups.Length > 0) bgmSourceB.outputAudioMixerGroup = bgmGroups[0];
+            bgmSource.loop = true;
+            bgmSource.playOnAwake = false;
+
+            if (bgmGroups.Length > 0)
+                bgmSource.outputAudioMixerGroup = bgmGroups[0];
+
+            seSource = gameObject.AddComponent<AudioSource>();
+            seSource.playOnAwake = false;
+
+            if (seGroups.Length > 0)
+                seSource.outputAudioMixerGroup = seGroups[0];
+        }
+
+        private void LoadVolumeSettings()
+        {
+            SetBGMVolume(GetSavedBGMVolume());
+            SetSEVolume(GetSavedSEVolume());
+        }
+
+        public void SetBGMVolume(float volume)
+        {
+            float db = volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxBgmDb;
+            audioMixer.SetFloat("BGMVol", db);
+            PlayerPrefs.SetFloat(BGM_VOL_KEY, volume);
+            PlayerPrefs.Save();
+        }
+
+        public void SetSEVolume(float volume)
+        {
+            float db = volume <= 0.0001f ? -80f : (Mathf.Log10(volume) * 20f) + maxSeDb;
+            audioMixer.SetFloat("SEVol", db);
+            PlayerPrefs.SetFloat(SE_VOL_KEY, volume);
+            PlayerPrefs.Save();
+        }
+
+        public float GetSavedBGMVolume() => PlayerPrefs.GetFloat(BGM_VOL_KEY, 1.0f);
+        public float GetSavedSEVolume() => PlayerPrefs.GetFloat(SE_VOL_KEY, 1.0f);
+
+        public void PlayBGM(string clipName)
+        {
+            if (!bgmDictionary.TryGetValue(clipName, out AudioClip clip))
+            {
+                Debug.LogWarning($"BGMが見つかりません: {clipName}");
+                return;
+            }
+
+            BgmLoopPoint loopPoint = bgmLoopPoints.Find(p => p.clip == clip);
+            if (loopPoint != null)
+            {
+                PlayIntroLoop(loopPoint);
+                return;
+            }
+
+            currentLoop = null;
+            bgmSourceB.Stop();
+            bgmSource.loop = true;
             if (bgmSource.clip == clip)
             {
                 bgmSource.Stop();
@@ -109,46 +147,92 @@ public class AudioManager : MonoBehaviour
                 bgmSource.Play();
                 return;
             }
-
             bgmSource.clip = clip;
             bgmSource.Play();
         }
-        else
+
+        public void PlaySE(string clipName)
         {
-            Debug.LogWarning($"BGMが見つかりません: {clipName}");
+            if (seDictionary.TryGetValue(clipName, out AudioClip clip))
+            {
+                seSource.PlayOneShot(clip);
+            }
+            else
+            {
+                Debug.LogWarning($"SEが見つかりません: {clipName}");
+            }
         }
+
+        public void PlaySE(int seNumber)
+        {
+            if (seNumber <= 0)
+                return;
+
+            int index = seNumber - 1;
+
+            if (index < 0 || index >= seClips.Count || seClips[index] == null)
+            {
+                Debug.LogWarning(
+                    $"SE番号 {seNumber} が見つかりません。AudioManagerのSE Clipsの登録順を確認してください。"
+                );
+                return;
+            }
+
+            seSource.PlayOneShot(seClips[index]);
+        }
+
+        private void PlayIntroLoop(BgmLoopPoint point)
+        {
+            bgmSource.Stop();
+            bgmSourceB.Stop();
+            currentLoop = point;
+
+            double start = AudioSettings.dspTime + 0.1;
+
+            bgmSource.loop = false;
+            bgmSource.clip = point.clip;
+            bgmSource.timeSamples = 0;
+            bgmSource.PlayScheduled(start);
+
+            nextStartDsp = start + point.loopEnd;
+            bgmSource.SetScheduledEndTime(nextStartDsp);
+
+            useB = true;
+            ScheduleNextLoop();
+        }
+
+        /// <summary>空いている方の AudioSource に、次の1周を予約する</summary>
+        private void ScheduleNextLoop()
+        {
+            AudioSource source = useB ? bgmSourceB : bgmSource;
+            double length = currentLoop.loopEnd - currentLoop.loopStart;
+
+            source.loop = false;
+            source.clip = currentLoop.clip;
+            source.timeSamples = Mathf.RoundToInt(currentLoop.loopStart * currentLoop.clip.frequency);
+            source.PlayScheduled(nextStartDsp);
+            source.SetScheduledEndTime(nextStartDsp + length);
+
+            lastScheduledDsp = nextStartDsp;
+            nextStartDsp += length;
+            useB = !useB;
+        }
+
+        private void Update()
+        {
+            if (currentLoop != null && AudioSettings.dspTime > lastScheduledDsp)
+            {
+                ScheduleNextLoop();
+            }
+        }
+
+        public void StopBGM()
+        {
+            currentLoop = null;
+            bgmSource.Stop();
+            bgmSourceB.Stop();
+        }
+
+        public void StopSE() => seSource.Stop();
     }
-
-    public void PlaySE(string clipName)
-    {
-        if (seDictionary.TryGetValue(clipName, out AudioClip clip))
-        {
-            seSource.PlayOneShot(clip);
-        }
-        else
-        {
-            Debug.LogWarning($"SEが見つかりません: {clipName}");
-        }
-    }
-
-    public void PlaySE(int seNumber)
-    {
-        if (seNumber <= 0)
-            return;
-
-        int index = seNumber - 1;
-
-        if (index < 0 || index >= seClips.Count || seClips[index] == null)
-        {
-            Debug.LogWarning(
-                $"SE番号 {seNumber} が見つかりません。AudioManagerのSE Clipsの登録順を確認してください。"
-            );
-            return;
-        }
-
-        seSource.PlayOneShot(seClips[index]);
-    }
-
-    public void StopBGM() => bgmSource.Stop();
-    public void StopSE() => seSource.Stop();
 }
