@@ -3,7 +3,7 @@
 namespace TeamG.Core
 {
     /// <summary>シーンが始まったときに流す BGM。空なら BGM を止める。</summary>
-    public sealed class SceneBGM : MonoBehaviour
+    public sealed class SceneBgm : MonoBehaviour
     {
         [SerializeField, Tooltip("流す BGM の名前。空なら止める")] string bgmName;
 
