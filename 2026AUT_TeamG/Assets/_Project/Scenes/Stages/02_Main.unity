@@ -1562,6 +1562,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6b8878d6c9123c4aa13e563059449c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TeamG.UI::TeamG.UI.ReticleAppearance
+--- !u!1 &802547851
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 802547852}
+  - component: {fileID: 802547854}
+  - component: {fileID: 802547853}
+  m_Layer: 5
+  m_Name: ui_blue_reticle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &802547852
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802547851}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1561882354}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &802547853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802547851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.25, g: 0.95163494, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 44bf5bf220a62484b9731204e0ff4d22, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &802547854
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802547851}
+  m_CullTransparentMesh: 1
 --- !u!1 &804393602
 GameObject:
   m_ObjectHideFlags: 0
@@ -3317,6 +3392,7 @@ GameObject:
   - component: {fileID: 1561882356}
   - component: {fileID: 1561882355}
   - component: {fileID: 1561882359}
+  - component: {fileID: 1561882360}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -3337,6 +3413,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 779641556}
+  - {fileID: 802547852}
   - {fileID: 1422698489}
   - {fileID: 1014894743}
   - {fileID: 1818269776}
@@ -3440,6 +3517,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc85b7014bdb73c449d1d8a344792109, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TeamG.UI::TeamG.UI.HudScaler
+--- !u!114 &1561882360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561882353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e385585ad00d041ae9cd841cd18972, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.UI::TeamG.UI.DirectionReticle
+  playerCamera: {fileID: 548718599}
+  rodeoForward: {fileID: 1177014406}
+  blueCrosshair: {fileID: 802547852}
+  whiteCrosshair: {fileID: 779641556}
 --- !u!1 &1581383607
 GameObject:
   m_ObjectHideFlags: 0
