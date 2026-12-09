@@ -248,7 +248,7 @@ Transform:
   m_GameObject: {fileID: 62393349}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.3500001, z: 3.52}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -620,8 +620,10 @@ GameObject:
   - component: {fileID: 406890040}
   - component: {fileID: 406890041}
   - component: {fileID: 406890047}
+  - component: {fileID: 406890050}
   - component: {fileID: 406890046}
   - component: {fileID: 406890048}
+  - component: {fileID: 406890049}
   - component: {fileID: 406890043}
   - component: {fileID: 406890042}
   - component: {fileID: 406890044}
@@ -645,8 +647,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1360183948}
   - {fileID: 609043081}
+  - {fileID: 1449354520}
   m_Father: {fileID: 1476903781}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &406890041
@@ -662,7 +664,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.FallOffRodeo
   rayPosition: {fileID: 62393352}
-  rayDistance: 20
+  rayDistance: 30
   cameraElapsedTime: 0
   cameraTimeToFall: 3
   targetTag: Test
@@ -805,6 +807,34 @@ MonoBehaviour:
   hitSprite: {fileID: 21300000, guid: da394abf8715a994fb6f552971222ff0, type: 3}
   spriteScale: {x: 0.2, y: 0.2, z: 0.2}
   targetTag: Ball
+--- !u!114 &406890049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406890039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 190523abd07808a49bdea9af07dba147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.DodgeAction
+  anim: {fileID: 0}
+--- !u!114 &406890050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406890039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bfa0e0dfa3bb2242844e44246a58779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.PlayerInputController
+  throwAction: {fileID: -220455895481211126, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  cancelThrow: {fileID: -5419686523581689831, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  dodgeAction: {fileID: -8598974325376545857, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1001 &609043080
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1121,7 +1151,7 @@ Transform:
   m_GameObject: {fileID: 623475180}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.35, z: 3.52}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1192,6 +1222,7 @@ MonoBehaviour:
   bgmClips: []
   seClips:
   - {fileID: 8300000, guid: 4a8f667b9a16ad0409a902a28346987a, type: 3}
+  bgmLoopPoints: []
 --- !u!4 &949569959 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7101993257248866339, guid: dbc3d3fcf157af64d90528afee1d066f, type: 3}
@@ -1554,7 +1585,7 @@ Transform:
   m_GameObject: {fileID: 1297087640}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.3500001, z: 3.52}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1590,7 +1621,7 @@ MonoBehaviour:
   PanAxis:
     Value: 0
     Center: 0
-    Range: {x: -100, y: 100}
+    Range: {x: -60, y: 60}
     Wrap: 0
     Recentering:
       Enabled: 0
@@ -1657,6 +1688,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1360183948}
+  - component: {fileID: 1360183949}
   m_Layer: 6
   m_Name: PlayerCamera
   m_TagString: Untagged
@@ -1673,20 +1705,78 @@ Transform:
   m_GameObject: {fileID: 1360183947}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.2, z: -5}
+  m_LocalPosition: {x: 0, y: 3.3, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 623475181}
   - {fileID: 62393352}
   - {fileID: 1297087642}
-  m_Father: {fileID: 406890040}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1773428102 &1360183949
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360183947}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 3.3, z: -3}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: 0, y: -0.03000021, z: -0.5}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 0
+  m_AffectRotationY: 0
+  m_AffectRotationZ: 0
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 1449354520}
+    weight: 1
 --- !u!4 &1364759342 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3989864836741115957, guid: dbc3d3fcf157af64d90528afee1d066f, type: 3}
   m_PrefabInstance: {fileID: 609043080}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1449354519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1449354520}
+  m_Layer: 6
+  m_Name: CameraPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1449354520
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449354519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 406890040}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1460828467 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8823318647863640479, guid: dbc3d3fcf157af64d90528afee1d066f, type: 3}
@@ -2254,7 +2344,7 @@ GameObject:
   - component: {fileID: 1700517223}
   m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Test
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3442,3 +3532,4 @@ SceneRoots:
   - {fileID: 1476903780}
   - {fileID: 2046691772}
   - {fileID: 895719462}
+  - {fileID: 1360183948}
