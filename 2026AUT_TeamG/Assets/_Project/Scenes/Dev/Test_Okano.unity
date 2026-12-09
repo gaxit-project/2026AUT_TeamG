@@ -624,6 +624,7 @@ GameObject:
   - component: {fileID: 406890046}
   - component: {fileID: 406890048}
   - component: {fileID: 406890049}
+  - component: {fileID: 406890051}
   - component: {fileID: 406890043}
   - component: {fileID: 406890042}
   - component: {fileID: 406890044}
@@ -776,6 +777,7 @@ MonoBehaviour:
   aimMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  isThrowing: 0
 --- !u!114 &406890047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -835,6 +837,26 @@ MonoBehaviour:
   throwAction: {fileID: -220455895481211126, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   cancelThrow: {fileID: -5419686523581689831, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   dodgeAction: {fileID: -8598974325376545857, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &406890051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 406890039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543992f0f8cac6e4c88c44cdfdfe6519, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.PlayerSlot
+  index: 0
+  health: {fileID: 406890047}
+  rider: {fileID: 406890041}
+  machine: {fileID: 1476903782}
+  controls:
+  - {fileID: 406890041}
+  - {fileID: 1700517222}
+  - {fileID: 1297087641}
 --- !u!1001 &609043080
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1832,7 +1854,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6673474943614133317, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
       propertyPath: m_Name
-      value: rodeo_machine
+      value: rodeo_machine1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1847,6 +1869,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6197338322662231636, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
   m_PrefabInstance: {fileID: 1476903780}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1476903782 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5143260578519394715, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
+  m_PrefabInstance: {fileID: 1476903780}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c774a1f988dceb439dc7fea0ffd6e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.RodeoMachine
 --- !u!1 &1502514641
 GameObject:
   m_ObjectHideFlags: 0
@@ -2342,8 +2375,9 @@ GameObject:
   - component: {fileID: 1700517220}
   - component: {fileID: 1700517219}
   - component: {fileID: 1700517223}
+  - component: {fileID: 1700517224}
   m_Layer: 7
-  m_Name: Player
+  m_Name: Player_B
   m_TagString: Test
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2468,6 +2502,23 @@ MonoBehaviour:
   hitSprite: {fileID: 21300000, guid: da394abf8715a994fb6f552971222ff0, type: 3}
   spriteScale: {x: 0.2, y: 0.2, z: 0.2}
   targetTag: Ball
+--- !u!114 &1700517224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700517217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543992f0f8cac6e4c88c44cdfdfe6519, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.PlayerSlot
+  index: 1
+  health: {fileID: 1700517222}
+  rider: {fileID: 0}
+  machine: {fileID: 2046691774}
+  controls: []
 --- !u!1 &1828609278
 GameObject:
   m_ObjectHideFlags: 0
@@ -2936,7 +2987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6673474943614133317, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
       propertyPath: m_Name
-      value: rodeo_machine (1)
+      value: rodeo_machine2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2951,6 +3002,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6197338322662231636, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
   m_PrefabInstance: {fileID: 2046691772}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2046691774 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5143260578519394715, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
+  m_PrefabInstance: {fileID: 2046691772}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c774a1f988dceb439dc7fea0ffd6e97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.RodeoMachine
 --- !u!1 &2101332087
 GameObject:
   m_ObjectHideFlags: 0
