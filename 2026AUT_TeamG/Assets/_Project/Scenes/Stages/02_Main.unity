@@ -286,9 +286,8 @@ MonoBehaviour:
   machine: {fileID: 672423329}
   controls:
   - {fileID: 39883551}
-  - {fileID: 733691559}
-  - {fileID: 963949596}
-  - {fileID: 39883548}
+  - {fileID: 39883549}
+  - {fileID: 963949597}
 --- !u!114 &39883546
 MonoBehaviour:
   m_ObjectHideFlags: 0
