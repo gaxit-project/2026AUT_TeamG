@@ -306,15 +306,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.RodeoMachine
   body: {fileID: 8213122867648874769}
-  yawRange: 60
-  yawFrequency: 0.5
-  pitchAngle: 20
-  calmFrequencyRange: {x: 0.3, y: 0.5}
-  burstFrequencyRange: {x: 0.8, y: 1}
-  calmDuration: 5
-  burstDuration: 3
-  wanderSpeed: 0.5
-  frequencyResponse: 3
+  calmYawRange: 25
+  calmYawFrequency: 0.25
+  calmPitchAngle: 8
+  calmPitchFrequency: 0.3
+  burstYawRange: 60
+  burstYawFrequency: 1.1
+  burstPitchAngle: 15
+  burstPitchFrequency: 0.9
+  calmDurationRange: {x: 3, y: 7}
+  burstDurationRange: {x: 1.5, y: 3}
+  burstAttack: 20
+  burstRelease: 2
+  powerResponse: 3
 --- !u!1 &7365956285828918437
 GameObject:
   m_ObjectHideFlags: 0

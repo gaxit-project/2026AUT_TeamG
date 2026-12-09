@@ -904,7 +904,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6197338322662231636, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 39883541}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6673474943614133317, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 976172842}
   m_SourcePrefab: {fileID: 100100000, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
 --- !u!4 &672423327 stripped
 Transform:
@@ -921,7 +924,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5143260578519394715, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
   m_PrefabInstance: {fileID: 672423326}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 976172841}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8c774a1f988dceb439dc7fea0ffd6e97, type: 3}
@@ -1868,6 +1871,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 901104618}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &976172841 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6673474943614133317, guid: 0f4be9e17014cd84d94bfe2720c5f2dc, type: 3}
+  m_PrefabInstance: {fileID: 672423326}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &976172842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976172841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ee3fc954f23716478baf4d798583a82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.RodeoRumble
+  machine: {fileID: 672423329}
+  kickStrength: 1
+  kickDuration: 0.25
+  lowStrength: 0.45
+  highStrength: 0.25
+  sideBias: 0.5
+  intensityThreshold: 0.15
 --- !u!1 &1013910375
 GameObject:
   m_ObjectHideFlags: 0
