@@ -288,6 +288,7 @@ MonoBehaviour:
   - {fileID: 39883551}
   - {fileID: 733691559}
   - {fileID: 963949596}
+  - {fileID: 39883548}
 --- !u!114 &39883546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,7 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 190523abd07808a49bdea9af07dba147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.DodgeAction
-  anim: {fileID: 0}
+  isDodging: 0
 --- !u!114 &39883547
 MonoBehaviour:
   m_ObjectHideFlags: 0

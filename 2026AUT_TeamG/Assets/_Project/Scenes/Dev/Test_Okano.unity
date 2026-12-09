@@ -821,7 +821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 190523abd07808a49bdea9af07dba147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TeamG.Gameplay::TeamG.Gameplay.DodgeAction
-  anim: {fileID: 0}
+  isDodging: 0
 --- !u!114 &406890050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -844,7 +844,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 406890039}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 543992f0f8cac6e4c88c44cdfdfe6519, type: 3}
   m_Name: 

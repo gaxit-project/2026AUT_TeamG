@@ -4,10 +4,11 @@ namespace TeamG.Gameplay
 {
     public class DodgeAction : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField] private Animator anim;
+        private Animator anim;
 
         PlayerThrow playerThrow;
+
+        public bool isDodging = false;
 
         private void Awake()
         {
@@ -23,6 +24,8 @@ namespace TeamG.Gameplay
             }
 
             playerThrow = GetComponent<PlayerThrow>();
+
+            isDodging = false;
         }
 
         // PlayerInputControllerから回避入力を受け取る
@@ -39,6 +42,7 @@ namespace TeamG.Gameplay
                 return;
             }
 
+            isDodging = !isDodging;
             anim.SetTrigger("Dodge");
         }
     }

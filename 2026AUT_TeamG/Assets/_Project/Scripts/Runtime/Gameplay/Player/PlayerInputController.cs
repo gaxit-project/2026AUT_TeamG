@@ -84,7 +84,7 @@ namespace TeamG.Gameplay
 
         private void OnThrowStarted(InputAction.CallbackContext context)
         {
-            if (playerThrow != null)
+            if (!dodge.isDodging && playerThrow != null)
             {
                 playerThrow.BeginThrow();
             }
@@ -92,7 +92,7 @@ namespace TeamG.Gameplay
 
         private void OnThrowCanceled(InputAction.CallbackContext context)
         {
-            if (playerThrow != null)
+            if (!dodge.isDodging && playerThrow != null)
             {
                 playerThrow.ReleaseThrow();
             }
@@ -100,7 +100,7 @@ namespace TeamG.Gameplay
 
         private void OnCancelThrow(InputAction.CallbackContext context)
         {
-            if (playerThrow != null)
+            if (!dodge.isDodging && playerThrow != null)
             {
                 playerThrow.CancelThrow();
             }
