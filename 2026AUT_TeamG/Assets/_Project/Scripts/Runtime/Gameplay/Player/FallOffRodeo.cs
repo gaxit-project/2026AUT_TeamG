@@ -1,6 +1,7 @@
 ﻿
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace TeamG.Gameplay
 {
@@ -23,6 +24,20 @@ namespace TeamG.Gameplay
 
         [SerializeField] private float stickElapsedTime = 0f; // Lスティックの入力が閾値を下回る時間の計測
         [SerializeField] private float stickTimeToFall = 3f; // Lスティックの入力が閾値を下回る時間のリミット（この時間を超えると落下する）
+
+        [Header("Stick Indicator")]
+        [SerializeField] private Image circleImage;
+        [SerializeField] private RectTransform circleRect;
+        [SerializeField] private RectTransform stickPoint;
+
+        [SerializeField] private Color trackingColor = Color.green;
+        [SerializeField] private Color notTrackingColor = Color.red;
+
+        [Header("Head Hit Effect")]
+        [SerializeField] private float headHitStickMultiplier = 1.25f;
+        [SerializeField] private float headHitDifficultyDuration = 3f;
+
+        private float headHitDifficultyTimer = 0f;
 
         [Header("Fall of Flags")]
         [SerializeField] private bool isHit = false;
@@ -77,6 +92,12 @@ namespace TeamG.Gameplay
         {
             if (isFalling) return;
 
+            // Headに当たった後のペナルティ時間を計測
+            if (headHitDifficultyTimer > 0f)
+            {
+                headHitDifficultyTimer -= Time.deltaTime;
+            }
+
             // ① 視点制御の判定
             isHit = Physics.Raycast(
                 rayPosition.position,
@@ -111,13 +132,24 @@ namespace TeamG.Gameplay
             Vector2 leftStickInput =
                 leftStickAction.action.ReadValue<Vector2>();
 
+            float currentRequiredStickInput = requiredStickInput;
+
+            if (headHitDifficultyTimer > 0f)
+            {
+                currentRequiredStickInput *= headHitStickMultiplier;
+            }
+
+            currentRequiredStickInput = Mathf.Min(
+                currentRequiredStickInput, 1f
+            );
+
             // ③ 左右方向（Yaw）の追従判定
             bool isYawTracking = true;
 
             if (Mathf.Abs(currentYaw) >= requiredYawRange)
             {
                 isYawTracking =
-                    Mathf.Abs(leftStickInput.x) >= requiredStickInput &&
+                    Mathf.Abs(leftStickInput.x) >= currentRequiredStickInput &&
                     currentYaw * leftStickInput.x > 0f;
             }
 
@@ -127,12 +159,15 @@ namespace TeamG.Gameplay
             if (Mathf.Abs(currentPitch) >= requiredPitchRange)
             {
                 isPitchTracking =
-                    Mathf.Abs(leftStickInput.y) >= requiredStickInput &&
+                    Mathf.Abs(leftStickInput.y) >= currentRequiredStickInput &&
                     currentPitch * leftStickInput.y > 0f;
             }
 
             // ⑤ 左右・上下の両方を判定
             isTracking = isYawTracking && isPitchTracking;
+            // UI表示を更新
+            UpdateStickIndicator(leftStickInput);
+            UpdateTrackingColor();
 
             // ⑥ Lスティックの失敗時間を計測
             if (isTracking)
@@ -150,6 +185,45 @@ namespace TeamG.Gameplay
             {
                 Fall();
             }
+        }
+
+        // Lスティックの入力に合わせて点を移動
+        private void UpdateStickIndicator(Vector2 input)
+        {
+            if (circleRect == null || stickPoint == null)
+                return;
+
+            // 円の半径を取得
+            float radius = circleRect.rect.width / 2f;
+
+            // 点の大きさを考慮して移動範囲を制限
+            radius -= stickPoint.rect.width / 2f;
+
+            // 入力値を円の中に収める
+            Vector2 position = input * radius;
+            position = Vector2.ClampMagnitude(position, radius);
+
+            // 点の位置を更新
+            stickPoint.anchoredPosition = position;
+        }
+
+        // 追従状態によって円の色を変更
+        private void UpdateTrackingColor()
+        {
+            if (circleImage == null)
+                return;
+
+            circleImage.color = isTracking
+                ? trackingColor
+                : notTrackingColor;
+        }
+
+        // Headに当たったときの処理
+        public void ApplyHeadHitEffect()
+        {
+            headHitDifficultyTimer = headHitDifficultyDuration;
+
+            Debug.Log("Head Hit! ロデオ操作が難しくなった！");
         }
 
         // 落ちる処理
