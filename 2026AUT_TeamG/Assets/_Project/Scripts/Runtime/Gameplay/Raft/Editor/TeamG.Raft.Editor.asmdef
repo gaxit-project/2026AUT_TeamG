@@ -1,0 +1,20 @@
+{
+    "name": "TeamG.Raft.Editor",
+    "rootNamespace": "TeamG.EditorTools",
+    "references": [
+        "TeamG.Core",
+        "TeamG.Gameplay",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
