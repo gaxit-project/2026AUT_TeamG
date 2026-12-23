@@ -1836,7 +1836,7 @@ MonoBehaviour:
   TiltAxis:
     Value: 0
     Center: 0
-    Range: {x: -25, y: 25}
+    Range: {x: 0, y: 0}
     Wrap: 0
     Recentering:
       Enabled: 0
